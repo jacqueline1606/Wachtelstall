@@ -1,0 +1,20 @@
+name: Alte Versionen übernehmen
+on:
+  push:
+    branches: [alte-versionen]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -e
+          for n in 2 3 4 5; do
+            v=1.0.$n; f=Wachtelstall-$v.apk
+            curl -fsSLO "https://github.com/jacqueline1606/Jagd-Aufwand-App/releases/download/v$v/$f"
+            gh release view "v$v" >/dev/null 2>&1 || gh release create "v$v" "$f" --verify-tag --latest=false --title "Wachtelstall $v" --notes "Übernommen aus dem Repository Jagd-Aufwand-App."
+          done
