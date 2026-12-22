@@ -14,6 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 1.0.1 bis 1.0.5 entstanden im Repository Jagd-Aufwand-App. Hier zählt es ab 1.0.6 weiter,
+      # sonst ließe sich eine neue APK nicht über eine installierte ältere Version installieren.
+      - name: Versionsnummer bestimmen
+        run: echo "BUILD_NUMBER=$((GITHUB_RUN_NUMBER + 5))" >> "$GITHUB_ENV"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,26 +29,24 @@ jobs:
           gradle-version: '8.9'
 
       - name: APK bauen
-        env:
-          BUILD_NUMBER: ${{ github.run_number }}
         run: gradle assembleRelease --no-daemon --stacktrace
 
       - name: APK umbenennen
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk out/Wachtelstall-1.0.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/release/app-release.apk out/Wachtelstall-1.0.${{ env.BUILD_NUMBER }}.apk
 
       - name: Als Build-Artefakt speichern
         uses: actions/upload-artifact@v4
         with:
-          name: Wachtelstall-1.0.${{ github.run_number }}
+          name: Wachtelstall-1.0.${{ env.BUILD_NUMBER }}
           path: out/*.apk
 
       - name: GitHub-Release erstellen
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Wachtelstall 1.0.${{ github.run_number }}
+          tag_name: v1.0.${{ env.BUILD_NUMBER }}
+          name: Wachtelstall 1.0.${{ env.BUILD_NUMBER }}
           body: |
             Automatisch gebaut aus ${{ github.sha }}.
             APK herunterladen und auf dem Android-Handy installieren

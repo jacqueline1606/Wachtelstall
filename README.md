@@ -40,7 +40,7 @@ Auf dem Handy die APK öffnen und „Installation aus unbekannten Quellen“ erl
 
 ## iPhone (Web-App)
 
-`web/` wird über GitHub Pages veröffentlicht: **https://jacqueline1606.github.io/Jagd-Aufwand-App/**
+`web/` wird über GitHub Pages veröffentlicht: **https://jacqueline1606.github.io/Wachtelstall/**
 In Safari öffnen → Teilen → „Zum Home-Bildschirm“.
 
 > Einmalig nötig: Im Repo unter **Settings → Pages → Source** „**GitHub Actions**“ auswählen, danach den Workflow „Web-App veröffentlichen“ einmal neu starten.
@@ -53,6 +53,6 @@ Alle Daten liegen nur auf dem Gerät (localStorage). Für Gerätewechsel: Bestan
 
 Die APK wird mit einem festen Debug-Schlüssel (`app/debug.keystore`, Passwort `android`) signiert, damit Updates ohne Deinstallation möglich sind. Für den Play Store wäre ein eigener, geheimer Schlüssel nötig.
 
-## Vorgänger
+## Herkunft
 
-Die frühere Jagdaufwand-App (V1) liegt unverändert im Branch `jagdaufwand-v1`.
+Bis Version 1.0.5 lag die App im Repository [Jagd-Aufwand-App](https://github.com/jacqueline1606/Jagd-Aufwand-App). Die Versionen 1.0.2 bis 1.0.5 sind mit Quellcode (Tags) und APK (Releases) hierher übernommen. Der älteste Commit gehört noch zur Jagdaufwand-App, aus der diese App entstanden ist.
