@@ -55,4 +55,4 @@ Die APK wird mit einem festen Debug-Schlüssel (`app/debug.keystore`, Passwort `
 
 ## Herkunft
 
-Bis Version 1.0.5 lag die App im Repository [Jagd-Aufwand-App](https://github.com/jacqueline1606/Jagd-Aufwand-App). Die Versionen 1.0.2 bis 1.0.5 sind mit Quellcode (Tags) und APK (Releases) hierher übernommen. Der älteste Commit gehört noch zur Jagdaufwand-App, aus der diese App entstanden ist.
+Bis Version 1.0.5 lag die App im Repository [Jagd-Aufwand-App](https://github.com/jacqueline1606/Jagd-Aufwand-App). Die Versionen 1.0.2 bis 1.0.5 sind übernommen: Quellcode in den Branches `version-1.0.2` bis `version-1.0.5`, APKs im Branch [`alte-versionen`](https://github.com/jacqueline1606/Wachtelstall/tree/alte-versionen). Der älteste Commit gehört noch zur Jagdaufwand-App, aus der diese App entstanden ist.
